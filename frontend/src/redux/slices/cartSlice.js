@@ -1,55 +1,56 @@
-//start cart items
-//handle loading error
-//track restro info
-// upadte cart when user adds/remove items
+//store cart items
+//track restaurant info
+//handleloading errors
+//update cart when user adds/remove items
 //store delivery details
 
 import {createSlice} from "@reduxjs/toolkit"
 
+//Initial 
 
 const initialState ={
-    cartItems:[],
-    restaurant:{},
-    loading:false,
+    cartItems: [],
+    restaurant: {},
+    loading: false,
     error:null
-}
+};
 
 const cartSlice = createSlice({
     name:"cart",
     initialState,
     reducers:{
-        cartRequest:(state) =>{
-            state.loading=true
+        cartRequest: (state) =>{
+            state.loading= true;
         },
-        cartSuccess:(stae,action)=>{
-            state.loading = false,
-            state.cartItems=action.payload.items,
-            state.restaurant=action.payload.restaurant
+        cartSuccess:(state,action)=>{
+            state.loading = false;
+            state.cartItems = action.payload.items;
+            state.restaurant = action.payload.restaurant
         },
-        cartFail:(staate,action)=>{
-            state.loading=false,
-            state.error=action.payload
+        cartFail:(state,action)=>{
+            state.loading= false;
+            state.error = action.payload
         },
+
         updateCartSuccess:(state,action)=>{
-            state.cartItems.payload.cart?.items || []
+            state.cartItems = action.payload.items
         },
-        removeCartSuccess:(state,actions)=>{
-            state.cartItems=action.payload?.cart?.items || []
+        removeCartSuccess:(state,action)=>{
+             state.cartItems=action.payload?.cart?.items || [];
         },
-        clearCart:(stats) =>{
-            state.cartItems=[]
+        clearCart:(state) =>{
+            state.cartItems =[];
         },
-        clearErrors:(state)=>{
-            state.error=null
+        clearErrors:(state) =>{
+            state.error = null;
         },
-        saveDeliveryInfo:(state,action)=>{
-            state.deliveryInfo=action.payload
+        saveDeliveryInfo: (state,action) =>{
+            state.deliveryInfo = action.payload
         }
     }
 })
 
-
-export const{
+export const {
     cartRequest,
     cartSuccess,
     cartFail,
